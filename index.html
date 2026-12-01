@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mantas Lilis is a designer and technologist currently designing Coco Desktop at Snowflake.">
-  <title>Mantas Lilis | Designer, Technologist</title>
+  <meta name="description" content="Mantas — designer, technologist. Audio loops, snapshots, and daily experiments.">
+  <meta name="theme-color" content="#111111">
+  <title>mantas.cc</title>
   <link rel="canonical" href="https://mantas.cc/">
   <link rel="describedby" href="/llms.txt" type="text/plain">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://mantas.cc/about/#mantas","name":"Mantas Lilis","url":"https://mantas.cc/","description":"Mantas Lilis is a designer and technologist currently designing Coco Desktop at Snowflake.","jobTitle":"Designer, technologist","worksFor":{"@type":"Organization","name":"Snowflake","url":"https://www.snowflake.com/"},"sameAs":["https://www.linkedin.com/in/mantaslilis/","https://github.com/mantascc"]}</script>
@@ -12,48 +13,47 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <style>
-    :root { --accent: #ffc252; color-scheme: dark; font-family: 'JetBrains Mono', monospace; background: #101211; color: #eeeee8; }
+    :root { color-scheme: dark; font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace; background: #111; color: #a3a3a3; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px; }
-    main { font-size: 12px; font-weight: 400; line-height: 1.8; text-align: center; }
-    .line, .profile-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 8px; }
-    .profile { margin: 8px auto 0; max-width: 46ch; color: #b7bdb4; }
-    .profile-links { margin: 0; }
-    .item { white-space: nowrap; }
-    .separator { color: #737b70; }
-    a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #737b70; }
-    a:hover { color: var(--accent); text-decoration-color: currentColor; }
-    a:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
-    @media (max-width: 560px) {
-      main { font-size: 11px; }
-      .line, .profile-links { gap: 0 6px; }
-      .profile { margin-top: 2px; }
-      main a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+    body { margin: 0; min-height: 100vh; min-height: 100svh; padding: clamp(88px, 25svh, 240px) 28px 80px; isolation: isolate; }
+    main { position: relative; z-index: 1; width: min(100%, 400px); margin: 0 auto; font-size: .8125rem; font-weight: 400; line-height: 1.8; }
+    h1, p { margin: 0; font: inherit; }
+    h1 { width: fit-content; background: linear-gradient(110deg, #a3a3a3 38%, #fff 48%, #fff 52%, #a3a3a3 62%) 100% 0 / 300% 100%; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: reflection 30s linear .4s infinite; }
+    @keyframes reflection {
+      0% { background-position: 100% 0; }
+      1.8% { background-position: 0% 0; }
+      2.4% { background-position: 0% 0; }
+      2.401% { background-position: 100% 0; }
+      4.2%, 100% { background-position: 0% 0; }
     }
-    .wanderer { position: fixed; top: 0; left: 0; width: 24px; height: 24px; pointer-events: none; opacity: 0; will-change: transform; }
-    .wanderer svg { position: absolute; inset: 3px; display: block; width: 18px; height: 18px; }
-    @media (prefers-reduced-motion: reduce) { .wanderer { display: none; } }
+    @media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
+    .bio { margin-top: 24px; }
+    .role-highlight { background: #000; padding: 2px 4px; margin-left: -4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .current { color: #808080; }
+    a { color: inherit; text-decoration: none; }
+    .current .link-label { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #505050; }
+    .external-arrow { font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; font-weight: 400; vertical-align: baseline; margin-left: 3px; }
+    a:hover { color: #ddd; }
+    a:focus-visible { outline: 1px solid #a3a3a3; outline-offset: 5px; }
+    nav { margin-top: 56px; }
+    .project { display: flex; justify-content: flex-start; align-items: baseline; gap: 20px; min-height: 44px; padding-block: 10px; }
+    .years { flex-shrink: 0; font-size: .75rem; color: #808080; font-variant-numeric: tabular-nums; }
+    .project:hover .years { color: inherit; }
+    @media (max-width: 480px) { body { padding-top: 22svh; } }
   </style>
 </head>
 <body>
-  <main aria-label="Mantas Lilis — designer, technologist">
-    <div class="line">
-      <span class="item">mantas.cc</span>
-      <span class="separator" aria-hidden="true">/</span>
-      <span class="item">designer, technologist</span>
-      <span class="separator" aria-hidden="true">/</span>
-      <a class="item" href="mailto:mantas.lilis@gmail.com">email</a>
-      <span class="separator" aria-hidden="true">/</span>
-      <a class="item" href="https://linkedin.com/in/mantaslilis" rel="me">linkedin</a>
+  <main aria-label="Mantas — designer, technologist">
+    <h1>mantas.cc</h1>
+    <div class="bio">
+      <p><span class="role-highlight">designer, technologist</span></p>
+      <p class="current">currently <a href="https://linkedin.com/in/mantaslilis" rel="me"><span class="link-label">snowflake</span><span class="external-arrow" aria-hidden="true">↗︎</span></a></p>
     </div>
-    <p class="profile">Mantas Lilis is a designer and technologist currently designing Coco Desktop at Snowflake.</p>
-    <p class="profile-links"><a href="/about/">about</a></p>
+    <nav aria-label="Projects">
+      <a class="project" href="https://mantas.cc/aida/"><span class="years">26-27</span><span>aida audio loops</span></a>
+      <a class="project" href="https://mantascc.github.io/snapshots/"><span class="years">25-26</span><span>snapshots</span></a>
+      <a class="project" href="https://mantascc.github.io/100days/"><span class="years">25-26</span><span>100days</span></a>
+    </nav>
   </main>
-  <div class="wanderer" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M5.5 2.5 19 14.8 12.7 14.8 15.6 20.7 12.8 22 9.9 16.1 5.5 20Z" fill="#080808" stroke="#fff" stroke-width="1.35" stroke-linejoin="round"/>
-    </svg>
-  </div>
-  <script src="wander.js" defer></script>
 </body>
 </html>
