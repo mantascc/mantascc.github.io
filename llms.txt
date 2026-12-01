@@ -1,0 +1,13 @@
+# Mantas Lilis
+> Mantas Lilis is a designer and technologist currently designing Coco Desktop at Snowflake. He designs and prototypes interfaces for data teams working with AI agents.
+
+## Profile
+- [About Mantas Lilis](https://mantas.cc/about/): Public bio and personal projects.
+- [Homepage](https://mantas.cc/): Official personal site.
+- [LinkedIn](https://www.linkedin.com/in/mantaslilis/): Professional profile.
+- [GitHub](https://github.com/mantascc): Public repositories.
+
+## Personal projects
+- [Snapshots](https://mantascc.github.io/snapshots/): Pixel-art field notes, browsable as a gallery and on a map.
+- [100 Days](https://mantascc.github.io/100days/): A completed series of experiments in computational aesthetics and creative coding.
+- [AIDA](https://mantas.cc/aida/): An ongoing collection of field recordings cut into audio loops.

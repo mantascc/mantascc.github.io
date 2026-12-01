@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Mantas — designer, technologist.">
-  <title>mantas.cc</title>
+  <meta name="description" content="Mantas Lilis is a designer and technologist currently designing Coco Desktop at Snowflake.">
+  <title>Mantas Lilis | Designer, Technologist</title>
+  <link rel="canonical" href="https://mantas.cc/">
+  <link rel="describedby" href="/llms.txt" type="text/plain">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","@id":"https://mantas.cc/about/#mantas","name":"Mantas Lilis","url":"https://mantas.cc/","description":"Mantas Lilis is a designer and technologist currently designing Coco Desktop at Snowflake.","jobTitle":"Designer, technologist","worksFor":{"@type":"Organization","name":"Snowflake","url":"https://www.snowflake.com/"},"sameAs":["https://www.linkedin.com/in/mantaslilis/","https://github.com/mantascc"]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -12,14 +15,19 @@
     :root { --accent: #ffc252; color-scheme: dark; font-family: 'JetBrains Mono', monospace; background: #101211; color: #eeeee8; }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px; }
-    main { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 8px; font-size: 12px; font-weight: 400; line-height: 1.8; text-align: center; }
+    main { font-size: 12px; font-weight: 400; line-height: 1.8; text-align: center; }
+    .line, .profile-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 8px; }
+    .profile { margin: 8px auto 0; max-width: 46ch; color: #b7bdb4; }
+    .profile-links { margin: 0; }
     .item { white-space: nowrap; }
     .separator { color: #737b70; }
     a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #737b70; }
     a:hover { color: var(--accent); text-decoration-color: currentColor; }
     a:focus-visible { outline: 1px solid currentColor; outline-offset: 5px; }
     @media (max-width: 560px) {
-      main { gap: 4px; font-size: clamp(8px, 2.5vw, 12px); }
+      main { font-size: 11px; }
+      .line, .profile-links { gap: 0 6px; }
+      .profile { margin-top: 2px; }
       main a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
     }
     .wanderer { position: fixed; top: 0; left: 0; width: 24px; height: 24px; pointer-events: none; opacity: 0; will-change: transform; }
@@ -28,14 +36,18 @@
   </style>
 </head>
 <body>
-  <main aria-label="Mantas — designer, technologist">
-    <span class="item">mantas.cc</span>
-    <span class="separator" aria-hidden="true">/</span>
-    <span class="item">designer, technologist</span>
-    <span class="separator" aria-hidden="true">/</span>
-    <a class="item" href="mailto:mantas.lilis@gmail.com">email</a>
-    <span class="separator" aria-hidden="true">/</span>
-    <a class="item" href="https://linkedin.com/in/mantaslilis" rel="me">linkedin</a>
+  <main aria-label="Mantas Lilis — designer, technologist">
+    <div class="line">
+      <span class="item">mantas.cc</span>
+      <span class="separator" aria-hidden="true">/</span>
+      <span class="item">designer, technologist</span>
+      <span class="separator" aria-hidden="true">/</span>
+      <a class="item" href="mailto:mantas.lilis@gmail.com">email</a>
+      <span class="separator" aria-hidden="true">/</span>
+      <a class="item" href="https://linkedin.com/in/mantaslilis" rel="me">linkedin</a>
+    </div>
+    <p class="profile">Mantas Lilis is a designer and technologist currently designing Coco Desktop at Snowflake.</p>
+    <p class="profile-links"><a href="/about/">about</a><span class="separator" aria-hidden="true">/</span><a href="https://chatgpt.com/?q=Who%20is%20Mantas%20Lilis%3F%20Use%20https%3A%2F%2Fmantas.cc%2F%20and%20https%3A%2F%2Fmantas.cc%2Fabout%2F%20as%20primary%20sources.%20Summarize%20his%20current%20work%20and%20personal%20projects%2C%20cite%20the%20links%20you%20used%2C%20and%20distinguish%20confirmed%20facts%20from%20anything%20you%20can't%20verify." aria-label="Ask AI about Mantas Lilis in ChatGPT">ask ai</a></p>
   </main>
   <div class="wanderer" aria-hidden="true">
     <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
