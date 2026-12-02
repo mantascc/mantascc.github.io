@@ -21,7 +21,7 @@
   @media (prefers-color-scheme: dark) { :root { --paper:#121212; --ink:#ebe8e1; } }
   * { box-sizing:border-box; }
   html, body { margin:0; height:100%; background:var(--paper); color:var(--ink); font:13px/1.4 var(--mono); overflow:hidden; }
-  body { position:relative; display:grid; grid-template-rows:1fr auto; height:100dvh; }
+  body { position:relative; display:grid; grid-template-rows:minmax(0, 1fr) auto auto; height:100dvh; }
   #stage { position:relative; min-height:0; width:100%; max-width:var(--col); margin:0 auto; cursor:pointer; }
   #c { position:absolute; inset:0; width:100%; height:100%; display:block; }
   footer { position:relative; z-index:5; border-top:1px solid var(--line); padding:0 max(20px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px, env(safe-area-inset-left)); }
@@ -37,12 +37,10 @@
   #play svg { width:14px; height:14px; }
   @media (hover:hover) { #play:not(:disabled):hover { opacity:.85; } }
   #name { position:absolute; left:50%; transform:translateX(-50%); width:auto; max-width:calc(100% - 40px); height:40px; border-radius:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 8px; display:block; text-align:center; font-size:14px; }
-  @media (hover:hover) { #name:hover { text-decoration:underline; text-underline-offset:4px; } }
   #name span, #time span { opacity:.45; }
   #time { font-variant-numeric:tabular-nums; white-space:nowrap; justify-self:end; }
   @media (max-width:480px) { .controls { gap:12px; } }
-  #index { position:absolute; left:50%; width:min(var(--col), 100%); bottom:calc(100% + 1px); background:var(--paper); border:1px solid var(--line); border-bottom:0; max-height:60dvh; overflow-y:auto; transform:translate(-50%, 8px); opacity:0; pointer-events:none; transition:opacity .15s, transform .15s; }
-  #index.open { transform:translate(-50%, 0); opacity:1; pointer-events:auto; }
+  #index { width:min(var(--col), 100%); margin:0 auto; background:var(--paper); border:1px solid var(--line); border-bottom:0; max-height:50dvh; overflow-y:auto; overscroll-behavior:contain; }
   #index ol { list-style:none; margin:0; padding:0; }
   #toast { position:fixed; z-index:10; top:max(16px, env(safe-area-inset-top)); left:50%; display:flex; align-items:center; gap:10px; padding:10px 18px 10px 14px; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:999px; box-shadow:0 8px 28px rgba(0,0,0,.08); white-space:nowrap; pointer-events:none; transform:translate(-50%, calc(-100% - 32px)); opacity:0; }
   #toast.show { animation:toast 11.1s .5s both; }
@@ -65,8 +63,9 @@
 </head>
 <body>
 <div id="toast" role="status"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 10.5V8a5.5 5.5 0 0 1 11 0v2.5"/><rect x="2" y="9.5" width="3" height="4.5" rx="1"/><rect x="11" y="9.5" width="3" height="4.5" rx="1"/></svg>Headphones recommended</div>
-<div id="stage"><canvas id="c" role="img" aria-label="The loop as a ring of bars with a fading trace following the playhead."></canvas><button id="name" aria-haspopup="true" aria-expanded="false" aria-controls="index"></button></div>
-<footer id="bar"><nav id="index" aria-label="All loops"><ol id="list"></ol></nav><div class="controls">
+<div id="stage"><canvas id="c" role="img" aria-label="The loop as a ring of bars with a fading trace following the playhead."></canvas><div id="name"></div></div>
+<nav id="index" aria-label="All loops"><ol id="list"></ol></nav>
+<footer id="bar"><div class="controls">
   <div class="transport">
     <button id="play" aria-label="Play" disabled><svg viewBox="0 0 14 14" id="icon"><path d="M3 1 L13 7 L3 13 Z" fill="currentColor"/></svg></button>
     <button id="prev" aria-label="Previous loop"><svg viewBox="0 0 14 14"><path d="M9 2 L4 7 L9 12" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
@@ -111,7 +110,6 @@ const fmtS = s => Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart
 const idx = () => TRACKS.indexOf(track);
 function renderTracks() {
   $('name').innerHTML = '<span>' + track.n + '</span> ' + track.id;
-  $('name').ariaLabel = track.n + ' ' + track.id + ', show all loops';
   $('prev').disabled = $('next').disabled = TRACKS.length < 2;
   $('list').querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.id === track.id));
   document.title = 'Aida — ' + track.n + ' ' + track.id;
@@ -121,7 +119,7 @@ function renderTracks() {
 // differs only by the small length difference between loops and never wraps to the start.
 async function select(t, updateUrl = true) {
   if (updateUrl && location.hash !== '#' + t.n) history.pushState(null, '', '#' + t.n);
-  closeIndex(); if (t === track) return;
+  if (t === track) return;
   const was = playing || resumeAfterLoad, ph = phase();
   if (playing) stopSource();
   track = t; ENV = t.env; paused = ph; duration = t.dur; renderTracks(); resumeAfterLoad = was;
@@ -131,12 +129,9 @@ async function select(t, updateUrl = true) {
 let resumeAfterLoad = false;
 addEventListener('hashchange', () => select(trackFromHash(), false));
 const step = d => select(TRACKS[(idx() + d + TRACKS.length) % TRACKS.length]);
-function openIndex() { $('index').classList.add('open'); $('name').setAttribute('aria-expanded', 'true'); }
-function closeIndex() { $('index').classList.remove('open'); $('name').setAttribute('aria-expanded', 'false'); }
 TRACKS.forEach(t => { const li = document.createElement('li'), b = document.createElement('button'); b.dataset.id = t.id;
   b.innerHTML = '<span>' + t.n + '</span><canvas width="72" height="72" style="width:36px;height:36px" aria-hidden="true"></canvas><span>' + t.id + '</span><span>' + fmtS(t.dur) + '</span>'; b.querySelector('canvas').dataset.id = t.id; b.onclick = () => select(t); li.append(b); $('list').append(li); });
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
-$('name').onclick = () => $('index').classList.contains('open') ? closeIndex() : openIndex();
 const phase = () => playing ? (((ctx.currentTime - startAt) / duration) % 1 + 1) % 1 : paused;
 const PLAY = '<path d="M3 1 L13 7 L3 13 Z" fill="currentColor"/>', PAUSE = '<rect x="2" y="1" width="3.5" height="12" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" fill="currentColor"/>';
 function setIcon() { $('icon').innerHTML = playing ? PAUSE : PLAY; $('play').ariaLabel = playing ? 'Pause' : 'Play'; }
@@ -160,15 +155,14 @@ $('play').onclick = toggle;
 let sx = null, sy = 0;
 $('stage').addEventListener('pointerdown', e => { if (e.target.closest('button')) { sx = null; return; } sx = e.clientX; sy = e.clientY; });
 $('stage').addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
-  if ($('index').classList.contains('open')) { closeIndex(); return; }
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1); else if (Math.hypot(dx, dy) < 10 && onRing(e)) toggle(); });
-const ringSize = (W, H) => Math.min(W, H * 0.92, 480);
+const ringSize = (W, H) => Math.max(0, Math.min(W, H - 64, 480));
 function onRing(e) { const r = $('stage').getBoundingClientRect(), S = ringSize(r.width, r.height);
-  return Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - (r.height / 2 - 20)) < S * 0.42; }
+  return Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - (r.height / 2)) < S * 0.42; }
 $('stage').style.touchAction = 'pan-y';
-addEventListener('keydown', e => { if (e.target.closest && e.target.closest('#index')) { if (e.key === 'Escape') closeIndex(); return; }
+addEventListener('keydown', e => { if (e.target.closest && e.target.closest('#index')) return;
   if (e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.key === 'Enter')) return;
-  if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'Escape') closeIndex(); });
+  if (e.code === 'Space') { e.preventDefault(); toggle(); } else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); });
 
 const ang = u => u * TAU - Math.PI / 2;
 const SS = t => t * t * (3 - 2 * t);
@@ -194,7 +188,7 @@ function frame() {
   const c = $('c'), r = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight;
   if (c.width !== Math.round(W * r) || c.height !== Math.round(H * r)) { c.width = Math.round(W * r); c.height = Math.round(H * r); }
   const x = c.getContext('2d'); x.setTransform(r, 0, 0, r, 0, 0); x.clearRect(0, 0, W, H);
-  const m = mode(), P = PAL[m], S = ringSize(W, H), cx = W / 2, cy = H / 2 - 20;
+  const m = mode(), P = PAL[m], S = ringSize(W, H), cx = W / 2, cy = H / 2;
   const R = S * 0.3, half = S * 0.028, k = S * 0.11, lw = Math.max(1.2, S / 320);
   const bar = (u, out, inn) => { const a = ang(u), co = Math.cos(a), si = Math.sin(a);
     x.beginPath(); x.moveTo(cx + (R - inn) * co, cy + (R - inn) * si); x.lineTo(cx + (R + out) * co, cy + (R + out) * si); x.stroke(); };
